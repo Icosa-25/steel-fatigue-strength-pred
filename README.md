@@ -4,7 +4,6 @@ Predicting the fatigue strength (MPa) of steel from its chemical composition and
 
 **Live demo:** https://steel-fatigue-strength.streamlit.app/  |  **Notebook:** [notebooks/fatigue_strength.ipynb](notebooks/fatigue_strength.ipynb)  |  **Data:** [data/fatigue_data.csv](data/fatigue_data.csv)
 
-![App screenshot](figures/app_screenshot.png)
 
 > Learning project. Not for real design decisions.
 
