@@ -20,7 +20,7 @@ NIMS (MatNavi) steel fatigue dataset: 437 samples, 25 inputs, target = rotating-
 - 12 processing features: normalising, through-hardening, carburising, quenching and tempering temperatures and times
 - 4 further features: RedRatio, dA, dB, dC
 
-The dataset is included at [`data/fatigue_data.csv`](data/fatigue_data.csv) for reproducibility (437 rows, 27 columns including a row-number column that is dropped in the analysis because it leaks the target). It originates from the NIMS Materials Database (MatNavi). Licence as shown on the Kaggle page it was downloaded from: [ADD LICENCE HERE]. All credit belongs to the original authors.
+The dataset is included at [`data/fatigue_data.csv`](data/fatigue_data.csv) for reproducibility (437 rows, 27 columns including a row-number column that is dropped in the analysis because it leaks the target). It originates from the NIMS Materials Database (MatNavi). Licence as shown on the Kaggle page it was downloaded from: [Licence as shown on the Kaggle page it was downloaded from: [Apache License 2.0](https://www.apache.org/licenses/LICENSE-2.0). The Kaggle page describes it as a cleaned version of the NIMS steel fatigue data supplied with the paper below. All credit belongs to the original authors.]. All credit belongs to the original authors.
 
 **Original study:** Agrawal, A., Deshpande, P.D., Cecen, A., Basavarsu, G.P., Choudhary, A.N. and Kalidindi, S.R. (2014). Exploration of data science techniques to predict fatigue strength of steel from composition and processing parameters. *Integrating Materials and Manufacturing Innovation*, 3, 8. https://doi.org/10.1186/2193-9772-3-8
 
