@@ -2,9 +2,9 @@
 
 Predicting the fatigue strength (MPa) of steel from its chemical composition and heat-treatment route, with honest validation, calibrated uncertainty ranges and an out-of-domain warning.
 
-**Live demo:** https://steel-fatigue-strength.streamlit.app/  |  **Notebook:** fatigue_strength.ipynb
+**Live demo:** https://steel-fatigue-strength.streamlit.app/  |  **Notebook:** [notebooks/fatigue_strength.ipynb](notebooks/fatigue_strength.ipynb)  |  **Data:** [data/fatigue_data.csv](data/fatigue_data.csv)
 
-![App screenshot](Screenshot 2026-12-13 150300.png)
+![App screenshot](figures/app_screenshot.png)
 
 > Learning project. Not for real design decisions.
 
@@ -20,7 +20,9 @@ NIMS (MatNavi) steel fatigue dataset: 437 samples, 25 inputs, target = rotating-
 - 12 processing features: normalising, through-hardening, carburising, quenching and tempering temperatures and times
 - 4 further features: RedRatio, dA, dB, dC
 
-The data is not redistributed in this repo. Source: NIMS Materials Database (MatNavi). Original study: Agrawal et al., 2014, *Integrating Materials and Manufacturing Innovation*. TODO: add the exact citation.
+The dataset is included at [`data/fatigue_data.csv`](data/fatigue_data.csv) for reproducibility (437 rows, 27 columns including a row-number column that is dropped in the analysis because it leaks the target). It originates from the NIMS Materials Database (MatNavi). Licence as shown on the Kaggle page it was downloaded from: [ADD LICENCE HERE]. All credit belongs to the original authors.
+
+**Original study:** Agrawal, A., Deshpande, P.D., Cecen, A., Basavarsu, G.P., Choudhary, A.N. and Kalidindi, S.R. (2014). Exploration of data science techniques to predict fatigue strength of steel from composition and processing parameters. *Integrating Materials and Manufacturing Innovation*, 3, 8. https://doi.org/10.1186/2193-9772-3-8
 
 ## Approach
 
@@ -45,7 +47,8 @@ The data is not redistributed in this repo. Source: NIMS Materials Database (Mat
 | Neural network (untuned, 5 seeds) | about 0.977 | 27.4 ± 1.45 |
 
 After nested-CV tuning: Random Forest RMSE 26.1 MPa; neural network RMSE 24.1 MPa (single seed, so treat the gap to Random Forest as suggestive, not proven).
-TODO: report the exact deployed ensemble under nested CV before quoting a single headline number.
+
+The deployed model is an ensemble of 8 neural networks. On out-of-fold predictions its 3-network version reached 22.5 MPa RMSE, but its settings were chosen outside the nested search, so the nested 24.1 MPa is the more honest estimate.
 
 ### Does it generalise to a new process route?
 
@@ -71,20 +74,6 @@ New compositions are much easier than new processes: Random Forest RMSE rose onl
 
 85 of 437 steels are "High" (19.5%). A model that always says "Low" scores 0.805 accuracy, so accuracy alone is misleading here.
 
-| Model | Precision | Recall |
-|---|---|---|
-| Random Forest | 1.00 | 0.81 |
-| Logistic regression | 1.00 | 0.79 |
-| KNN | 0.98 | 0.74 |
-| Naive Bayes | 0.86 | 0.71 |
-| Rule: "carburised" | 1.00 | 0.57 |
-
-Precision matters most: calling a weak steel "High" is the dangerous error. Random Forest found 69 of 85 high-strength steels against 48 for the one-line rule. Random Forest accuracy and F1: TODO (
-
-### Classification variant (High = fatigue strength above 600 MPa)
-
-85 of 437 steels are "High" (19.5%). A model that always says "Low" scores 0.805 accuracy, so accuracy alone is misleading here.
-
 | Model | Accuracy | Precision | Recall | F1 |
 |---|---|---|---|---|
 | Random Forest | 0.963 | 1.00 | 0.81 | 0.90 |
@@ -94,8 +83,6 @@ Precision matters most: calling a weak steel "High" is the dangerous error. Rand
 | Rule: "carburised" | 0.915 | 1.00 | 0.57 | 0.72 |
 
 Precision matters most: calling a weak steel "High" is the dangerous error. Random Forest found 69 of 85 high-strength steels against 48 for the one-line rule. These numbers use random stratified folds, so they are optimistic for new processes.
-
-Rule: "carburised"	0.915	1.00	0.57	0.72). These numbers use random stratified folds, so they are optimistic for new processes.
 
 ## Key findings
 
@@ -111,6 +98,7 @@ Rule: "carburised"	0.915	1.00	0.57	0.72). These numbers use random stratified fo
 - RedRatio, dA, dB and dC are set to typical values in the app unless a real steel is chosen.
 - The 90% range and the novelty thresholds (2 and 5) are provisional and were calibrated with random splits.
 - Preset steels in the app come from the training data, so matching them is not a test.
+- The notebook was run on Kaggle; to run it locally, point `pd.read_csv` to `data/fatigue_data.csv`.
 
 ## Run locally
 
@@ -125,6 +113,7 @@ streamlit run app.py
 app.py                      Streamlit app
 fatigue_model.joblib        trained ensemble, ranges, routes and presets
 requirements.txt            pinned versions (scikit-learn 1.6.1)
+data/fatigue_data.csv       NIMS steel fatigue dataset
 notebooks/                  full analysis with outputs
 figures/                    plots used in this README
 ```
