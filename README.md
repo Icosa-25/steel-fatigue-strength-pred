@@ -2,9 +2,9 @@
 
 Predicting the fatigue strength (MPa) of steel from its chemical composition and heat-treatment route, with honest validation, calibrated uncertainty ranges and an out-of-domain warning.
 
-**Live demo:** https://steel-fatigue-strength.streamlit.app/  |  **Notebook:** fatigue_strength.ipynb`
+**Live demo:** https://steel-fatigue-strength.streamlit.app/  |  **Notebook:** fatigue_strength.ipynb
 
-![App screenshot](figures/app_screenshot.png)
+![App screenshot](Screenshot 2026-12-13 150300.png)
 
 > Learning project. Not for real design decisions.
 
@@ -80,11 +80,21 @@ New compositions are much easier than new processes: Random Forest RMSE rose onl
 | Rule: "carburised" | 1.00 | 0.57 |
 
 Precision matters most: calling a weak steel "High" is the dangerous error. Random Forest found 69 of 85 high-strength steels against 48 for the one-line rule. Random Forest accuracy and F1: TODO (
-Model	                Accuracy        Precision	      Recall        	F1
-Random Forest	         0.963            1.00           0.81           0.90
-Logistic regression	   0.959          	1.00	         0.79         	0.88
-KNN                    0.947          	0.98	         0.74         	0.85
-Naive Bayes          	 0.920	          0.86	         0.71	          0.77
+
+### Classification variant (High = fatigue strength above 600 MPa)
+
+85 of 437 steels are "High" (19.5%). A model that always says "Low" scores 0.805 accuracy, so accuracy alone is misleading here.
+
+| Model | Accuracy | Precision | Recall | F1 |
+|---|---|---|---|---|
+| Random Forest | 0.963 | 1.00 | 0.81 | 0.90 |
+| Logistic regression | 0.959 | 1.00 | 0.79 | 0.88 |
+| KNN | 0.947 | 0.98 | 0.74 | 0.85 |
+| Naive Bayes | 0.920 | 0.86 | 0.71 | 0.77 |
+| Rule: "carburised" | 0.915 | 1.00 | 0.57 | 0.72 |
+
+Precision matters most: calling a weak steel "High" is the dangerous error. Random Forest found 69 of 85 high-strength steels against 48 for the one-line rule. These numbers use random stratified folds, so they are optimistic for new processes.
+
 Rule: "carburised"	0.915	1.00	0.57	0.72). These numbers use random stratified folds, so they are optimistic for new processes.
 
 ## Key findings
